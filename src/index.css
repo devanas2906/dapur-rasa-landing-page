@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rasa-cream: #f8f6f0;
+  --color-rasa-paper: #fffefa;
+  --color-rasa-green: #294b3b;
+  --color-rasa-green-dark: #203b30;
+  --color-rasa-green-soft: #e7ece3;
+  --color-rasa-orange: #d77e4e;
+  --color-rasa-ink: #263b31;
+  --color-rasa-muted: #6f7b70;
+  --color-rasa-line: #e6e3da;
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth scroll-pt-22.5;
+  }
+
+  body {
+    @apply m-0 min-w-[320px] bg-rasa-cream font-sans text-rasa-ink antialiased;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  img {
+    @apply block w-full;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    @apply mt-0;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-rasa-orange;
+  }
+}
+
+@layer components {
+  .nav-cta {
+    @apply inline-flex min-h-10.75 items-center gap-2.25 rounded-sm bg-rasa-green px-4.25 text-white transition duration-200;
+  }
+
+  .nav-cta:hover,
+  .button-primary:hover {
+    @apply -translate-y-px bg-[#365c49];
+  }
+
+  .button {
+    @apply inline-flex min-h-13 items-center justify-center gap-3.25 rounded-sm border-0 px-5 text-[12px] font-semibold transition duration-200;
+  }
+
+  .button-primary {
+    @apply bg-rasa-green text-white;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-2 text-[12px] font-semibold text-rasa-green;
+  }
+
+  .text-link span {
+    @apply text-[17px] text-rasa-orange transition-transform duration-200;
+  }
+
+  .text-link:hover span {
+    @apply translate-y-0.75;
+  }
+}
+
+@media (max-width: 680px) {
+  html {
+    @apply scroll-pt-17.5;
+  }
+
+  .nav-cta {
+    @apply mt-3.75 justify-center;
+  }
+}
